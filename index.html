@@ -275,61 +275,76 @@ section{padding:clamp(4.5rem,8vw,7rem) 0}
 @media (max-width:700px){.bento{grid-template-columns:1fr}.card.feat,.card.wide{grid-column:auto;grid-row:auto}.card.wide{flex-direction:column}.card.feat .media{min-height:0;aspect-ratio:4/3;flex:none}.card.wide .media{flex:none;aspect-ratio:16/10;min-height:0}}
 
 /* publications */
-.pubs{list-style:none;border-top:1px solid var(--line)}
-.pubs li{border-bottom:1px solid var(--line)}
-.pubs .row{display:grid;grid-template-columns:90px 1fr 40px;gap:1.5rem;align-items:center;padding:1.35rem .75rem;border-radius:var(--r-m);transition:background .3s var(--ease)}
-.pubs a.row:hover{background:var(--s1)}
-.pubs .yr{font-size:.95rem;color:var(--dim);font-variant-numeric:tabular-nums}
-.pubs .t{font-size:clamp(1.02rem,1.6vw,1.2rem);font-weight:500;letter-spacing:-.018em;line-height:1.35}
-.pubs .a{margin-top:.25rem;font-size:.88rem;color:var(--dim)}
-.pubs .ar{justify-self:end;color:var(--dim);transition:color .3s var(--ease),transform .4s var(--ease)}
-.pubs a.row:hover .ar{color:var(--text);transform:rotate(-45deg)}
-.more-row{display:flex;justify-content:center;margin-top:2rem}
-@media (max-width:640px){.pubs .row{grid-template-columns:1fr 28px;gap:.3rem 1rem}.pubs .yr{grid-column:1/-1}}
-
-.circle{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);background:#fff;color:var(--text);transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),opacity .3s}
-.circle:hover:not(:disabled){background:var(--acc);border-color:var(--acc);color:#fff}
-.circle:disabled{opacity:.35;cursor:default}
-/* gallery: 3D ring */
-#gallery{background:linear-gradient(180deg,var(--bg) 0%,#f7ebe4 55%,var(--bg) 100%);overflow:hidden}
-.stage3d{position:relative;height:clamp(380px,42vw,540px);perspective:1400px;perspective-origin:50% 30%;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;outline:none}
-.stage3d:focus-visible{box-shadow:inset 0 0 0 2px var(--acc)}
-.stage3d.drag{cursor:grabbing}
-.ring3d{position:absolute;left:50%;top:44%;width:0;height:0;transform-style:preserve-3d}
-.card3d{position:absolute;width:var(--w);left:calc(var(--w) / -2);top:calc(var(--w) * -.5);transform-style:preserve-3d;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity}
-.card3d button{backface-visibility:hidden;-webkit-backface-visibility:hidden;display:block;width:100%;background:#fff;padding:10px 10px 0;border-radius:4px;box-shadow:0 18px 40px -10px rgba(47,42,39,.28);cursor:pointer;transition:box-shadow .3s var(--ease)}
-.card3d.front button{box-shadow:0 26px 50px -12px rgba(47,42,39,.38),0 0 0 2px var(--terra)}
-.card3d img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--s3);pointer-events:none}
-.card3d span{display:block;font-family:'Caveat',cursive;font-size:1.15rem;line-height:1.1;color:#3f3834;text-align:center;padding:.45rem .2rem .55rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.floor{position:absolute;left:22%;right:22%;bottom:9%;height:56px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(47,42,39,.16),rgba(47,42,39,0) 70%);pointer-events:none}
-.g-ui{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin-top:.5rem}
-.g-cap{display:flex;align-items:baseline;gap:1rem;min-height:2.6rem}
-.g-idx{font-size:.88rem;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
-.g-txt{font-family:'Caveat',cursive;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.15;color:var(--text)}
-.g-ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.g-ctrl .circle{background:#fff}
-.empty{color:var(--mute);padding:2rem 0;text-align:center}
-.lb{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;padding:4vh 4vw;background:rgba(10,11,14,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.lb.open{display:flex}
-.lb img{max-width:92vw;max-height:78vh;border-radius:var(--r-l)}
-.lb p{margin-top:1rem;color:var(--mute);font-size:.92rem;text-align:center}
-.lb .circle{border-color:rgba(255,255,255,.25);color:#fff}
-.lb .circle:hover{background:#fff;color:#000}
-.lb p{color:rgba(255,255,255,.72)}
-.lb .x{position:absolute;top:18px;right:18px}
-.lb .lp{position:absolute;left:18px;top:50%;margin-top:-22px}
-.lb .ln{position:absolute;right:18px;top:50%;margin-top:-22px}
+.pubs-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.pubs-side{position:sticky;top:100px}
+.pubs-side h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+.pubs-side > p{margin-top:1rem;color:var(--mute);max-width:26rem}
+.pnums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:1.75rem}
+.pnums div{background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:1rem .9rem}
+.pnums strong{display:block;font-size:2.1rem;font-weight:600;letter-spacing:-.05em;line-height:1;color:var(--acc)}
+.pnums div:nth-child(2) strong{color:var(--sage-d)}
+.pnums div:nth-child(3) strong{color:#4f6a80}
+.pnums span{display:block;margin-top:.4rem;font-size:.82rem;color:var(--mute);line-height:1.3}
+.journals{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:1.25rem}
+.journals span{font-size:.85rem;color:var(--mute);margin-right:.25rem}
+.journals b{font-weight:500;font-size:.82rem;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--text)}
+.side-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.75rem}
+.side-btns .btn-ghost{background:#fff}
+.pfilters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.5rem}
+.pf{display:inline-flex;align-items:center;gap:.5rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);background:#fff;font-size:.86rem;font-weight:500;color:var(--text);transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.pf:hover{border-color:var(--acc)}
+.pf .sw{width:8px;height:8px;border-radius:50%}
+.pf.on{background:var(--text);border-color:var(--text);color:#fff}
+.pf.on .sw{box-shadow:0 0 0 2px #fff}
+.ygroup{display:grid;grid-template-columns:80px 1fr;gap:1rem;padding:1.25rem 0;border-top:1px solid var(--line2)}
+.ygroup[hidden]{display:none}
+.ygroup .yr{font-size:1.6rem;font-weight:600;letter-spacing:-.04em;color:var(--text);line-height:1;padding-top:.9rem}
+.plist{list-style:none;display:grid;gap:10px}
+.paper{background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:1.1rem 1.25rem 1rem;transition:border-color .3s var(--ease),box-shadow .3s var(--ease),transform .4s var(--ease)}
+.paper:hover{border-color:var(--line2);box-shadow:0 16px 34px -20px rgba(47,42,39,.3);transform:translateY(-2px)}
+.paper[hidden]{display:none}
+.ptags{display:flex;flex-wrap:wrap;gap:6px}
+.ptag{font-size:.74rem;font-weight:600;padding:3px 9px;border-radius:999px}
+.paper h3{margin-top:.6rem;font-size:1.08rem;font-weight:600;letter-spacing:-.018em;line-height:1.35}
+.pfoot{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.55rem}
+.auth{font-size:.86rem;color:var(--mute)}
+.plink{flex:none;display:inline-flex;align-items:center;gap:.4rem;font-size:.84rem;font-weight:600;color:var(--acc);padding:5px 11px;border-radius:999px;border:1px solid rgba(156,90,67,.35);transition:background .3s var(--ease),color .3s var(--ease)}
+.plink i{font-size:.7rem}
+.plink:hover{background:var(--acc);color:#fff}
+.pnote{margin-top:1rem;font-size:.86rem;color:var(--mute)}
+@media (max-width:960px){.pubs-grid{grid-template-columns:1fr}.pubs-side{position:static}}
+@media (max-width:560px){.ygroup{grid-template-columns:1fr;gap:.5rem}.ygroup .yr{padding-top:0}.pnums strong{font-size:1.7rem}}
 
 /* teaching */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.box{padding:clamp(1.5rem,3vw,2.25rem);border-radius:var(--r-xl);background:var(--s1);border:1px solid var(--line)}
-.box .ic{width:44px;height:44px;border-radius:50%;display:inline-grid;place-items:center;margin-bottom:1rem;font-size:1rem}
-.box h3{font-size:1.6rem;margin-bottom:.8rem}
-.box > p{color:var(--mute);margin-bottom:1.2rem}
-.list{list-style:none}
-.list li{display:grid;grid-template-columns:110px 1fr;gap:1rem;padding:.9rem 0;border-top:1px solid var(--line);font-size:.94rem;color:var(--mute)}
-.list li b{color:var(--text);font-weight:500}
-@media (max-width:860px){.two{grid-template-columns:1fr}.list li{grid-template-columns:1fr;gap:.15rem}}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);padding:clamp(1.5rem,3vw,2.25rem)}
+.sic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.05rem}
+.tcard h3{margin-top:1.1rem;font-size:1.6rem;letter-spacing:-.03em}
+.tcard > p{margin-top:.7rem;color:var(--mute);line-height:1.6}
+.tcard.teach{display:flex;flex-direction:column}
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:1.5rem}
+.hl div{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-l);padding:1rem}
+.hl strong{display:block;font-size:1.8rem;font-weight:600;letter-spacing:-.045em;line-height:1;color:var(--acc)}
+.hl span{display:block;margin-top:.45rem;font-size:.85rem;color:var(--mute);line-height:1.4}
+.tl{list-style:none;margin-top:1.25rem;position:relative}
+.tl::before{content:'';position:absolute;left:6px;top:10px;bottom:16px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:14px 1fr;gap:1rem;padding:.65rem 0}
+.tdot{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--acc);margin-top:.25rem;position:relative;z-index:1}
+.tl li.more .tdot{border-color:var(--line2)}
+.tdate{display:block;font-size:.8rem;font-weight:600;color:var(--acc)}
+.tl b{display:block;margin-top:.15rem;font-weight:600;font-size:1rem;letter-spacing:-.015em;line-height:1.35}
+.tvenue{display:block;margin-top:.15rem;font-size:.86rem;color:var(--mute)}
+.skills-h{margin:2.5rem 0 1rem;font-size:1.6rem;letter-spacing:-.03em}
+.skills{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.skill{background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:1.2rem;transition:border-color .3s var(--ease),transform .4s var(--ease)}
+.skill:hover{border-color:var(--line2);transform:translateY(-2px)}
+.skill .sic{width:40px;height:40px;border-radius:12px;font-size:.95rem}
+.skill h4{margin-top:.9rem;font-size:1.02rem;font-weight:600;letter-spacing:-.015em}
+.skill .chips{margin-top:.7rem;gap:5px}
+.skill .chip{font-size:.75rem;padding:3px 9px}
+@media (max-width:1100px){.skills{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:860px){.tgrid{grid-template-columns:1fr}.skills{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.skills{grid-template-columns:1fr}.hl{grid-template-columns:1fr}}
 
 /* contact / footer */
 .contact{padding:clamp(2.5rem,6vw,5rem) clamp(1.5rem,5vw,4rem);border-radius:var(--r-xl);background:var(--s1);border:1px solid var(--line);position:relative;overflow:hidden}
@@ -685,21 +700,26 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;paddin
 </section>
 
 <section id="research" class="tint">
-  <div class="wrap">
-    <div class="sec-head">
+  <div class="wrap pubs-grid">
+    <aside class="pubs-side">
       <h2>Publications</h2>
-      <p>16 research articles (15 published, 1 under review) in JHEP, Physical Review D and the European Physical Journal C.</p>
+      <p>Phenomenology and cosmology papers written with collaborators across seven countries.</p>
+      <div class="pnums">
+        <div><strong>16</strong><span>research articles</span></div>
+        <div><strong>15</strong><span>published</span></div>
+        <div><strong>1</strong><span>under review</span></div>
+      </div>
+      <div class="journals"><span>Published in</span><b>JHEP</b><b>Physical Review D</b><b>European Physical Journal C</b></div>
+      <div class="side-btns">
+        <a href="https://inspirehep.net/authors/1842258" target="_blank" class="btn btn-light"><i class="fas fa-list"></i> Full list on INSPIRE-HEP</a>
+        <a href="https://scholar.google.com/citations?user=GgLr0BsAAAAJ" target="_blank" class="btn btn-ghost"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
+      </div>
+    </aside>
+    <div class="pubs-main">
+      <div class="pfilters" role="group" aria-label="Filter papers by topic"><button class="pf on" data-p="all" aria-pressed="true">All topics</button><button class="pf" data-p="alp" aria-pressed="false"><span class="sw" style="background:#4f6a80"></span>Axion-like particles</button><button class="pf" data-p="dp" aria-pressed="false"><span class="sw" style="background:#6e5a7a"></span>Dark photons</button><button class="pf" data-p="bh" aria-pressed="false"><span class="sw" style="background:#8a4d38"></span>Black holes</button><button class="pf" data-p="cosmo" aria-pressed="false"><span class="sw" style="background:#4f6449"></span>Inflation and gravitational waves</button></div>
+      <div id="papers"><div class="ygroup"><div class="yr">2025</div><ul class="plist"><li class="paper" data-t="alp"><div class="ptags"><span class="ptag" style="color:#4f6a80;background:#e3ebf1">Axion-like particles</span></div><h3>Unveiling the invisible: ALPs and sterile neutrinos at the LHC and HL-LHC</h3><div class="pfoot"><span class="auth">K. Cheung, C.J. Ouseph et al.</span><a class="plink" href="https://arxiv.org/abs/2412.08212" target="_blank" aria-label="Read on arXiv: Unveiling the invisible: ALPs and sterile neutrinos at the LHC and HL-LHC">arXiv <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div></li><li class="paper" data-t="dp bh"><div class="ptags"><span class="ptag" style="color:#6e5a7a;background:#ece6f0">Dark photons</span><span class="ptag" style="color:#8a4d38;background:#f6e4dc">Black holes</span></div><h3>Searching for dark photon tridents through primordial black hole signatures</h3><div class="pfoot"><span class="auth">K. Cheung, C.J. Ouseph et al.</span></div></li><li class="paper" data-t="bh"><div class="ptags"><span class="ptag" style="color:#8a4d38;background:#f6e4dc">Black holes</span></div><h3>Probing double-peaked gamma-ray spectra from primordial black holes</h3><div class="pfoot"><span class="auth">C.J. Ouseph et al.</span></div></li></ul></div><div class="ygroup"><div class="yr">2024</div><ul class="plist"><li class="paper" data-t="alp"><div class="ptags"><span class="ptag" style="color:#4f6a80;background:#e3ebf1">Axion-like particles</span></div><h3>Exploring interference effects between two ALP effective operators at the LHC</h3><div class="pfoot"><span class="auth">K. Cheung, C.J. Ouseph et al., JHEP</span><a class="plink" href="https://arxiv.org/abs/2404.14833" target="_blank" aria-label="Read on arXiv: Exploring interference effects between two ALP effective operators at the LHC">arXiv <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div></li><li class="paper" data-t="cosmo bh"><div class="ptags"><span class="ptag" style="color:#4f6449;background:#e3ebdf">Inflation and gravitational waves</span><span class="ptag" style="color:#8a4d38;background:#f6e4dc">Black holes</span></div><h3>NANOGrav and other PTA signals and PBH from modified Higgs inflation</h3><div class="pfoot"><span class="auth">K. Cheung, C.J. Ouseph, P.-Y. Tseng</span></div></li><li class="paper" data-t="alp"><div class="ptags"><span class="ptag" style="color:#4f6a80;background:#e3ebf1">Axion-like particles</span></div><h3>Interpretation of the excess in H → Zγ using a light axion-like particle</h3><div class="pfoot"><span class="auth">K. Cheung, C.J. Ouseph</span></div></li></ul></div><div class="ygroup"><div class="yr">2022</div><ul class="plist"><li class="paper" data-t="dp"><div class="ptags"><span class="ptag" style="color:#6e5a7a;background:#ece6f0">Dark photons</span></div><h3>Sensitivities on dark photon from the forward physics experiments</h3><div class="pfoot"><span class="auth">K. Cheung, C.J. Ouseph</span></div></li></ul></div></div>
+      <p class="pnote">Selected papers. The full list is on INSPIRE-HEP.</p>
     </div>
-    <ul class="pubs" data-reveal>
-      <li><a class="row" href="https://arxiv.org/abs/2412.08212" target="_blank"><span class="yr">2025</span><div><div class="t">Unveiling the invisible: ALPs and sterile neutrinos at the LHC and HL-LHC</div><div class="a">K. Cheung, C.J. Ouseph et al.</div></div><i class="fas fa-arrow-right ar"></i></a></li>
-      <li><div class="row"><span class="yr">2025</span><div><div class="t">Searching for dark photon tridents through primordial black hole signatures</div><div class="a">K. Cheung, C.J. Ouseph et al.</div></div></div></li>
-      <li><div class="row"><span class="yr">2025</span><div><div class="t">Probing double-peaked gamma-ray spectra from primordial black holes</div><div class="a">C.J. Ouseph et al.</div></div></div></li>
-      <li><a class="row" href="https://arxiv.org/abs/2404.14833" target="_blank"><span class="yr">2024</span><div><div class="t">Exploring interference effects between two ALP effective operators at the LHC</div><div class="a">K. Cheung, C.J. Ouseph et al., JHEP</div></div><i class="fas fa-arrow-right ar"></i></a></li>
-      <li><div class="row"><span class="yr">2024</span><div><div class="t">NANOGrav and other PTA signals and PBH from modified Higgs inflation</div><div class="a">K. Cheung, C.J. Ouseph, P.-Y. Tseng</div></div></div></li>
-      <li><div class="row"><span class="yr">2024</span><div><div class="t">Interpretation of the excess in H → Zγ using a light axion-like particle</div><div class="a">K. Cheung, C.J. Ouseph</div></div></div></li>
-      <li><div class="row"><span class="yr">2022</span><div><div class="t">Sensitivities on dark photon from the forward physics experiments</div><div class="a">K. Cheung, C.J. Ouseph</div></div></div></li>
-    </ul>
-    <div class="more-row"><a href="https://inspirehep.net/authors/1842258" target="_blank" class="btn btn-ghost"><i class="fas fa-list"></i> Full list on INSPIRE-HEP</a></div>
   </div>
 </section>
 
@@ -726,29 +746,25 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;paddin
 
 <section id="teaching" class="tint">
   <div class="wrap">
-    <div class="sec-head"><h2>Teaching, talks and skills</h2></div>
-    <div class="two" data-reveal>
-      <div class="box">
-        <span class="ic" style="background:#ecd3c9;color:#8a4d38"><i class="fas fa-chalkboard-user"></i></span><h3>Teaching and talks</h3>
-        <p>Taught theoretical physics courses at National Tsing Hua University, including recorded electrodynamics lessons, and mentored three graduate and exchange students to co-authored papers in JHEP and Physical Review D.</p>
-        <ul class="list">
-          <li><b>Apr 2025</b><span>Primordial black holes as dark photon factories, NTHU</span></li>
-          <li><b>Mar 2025</b><span>Dark photon tridents through PBH signatures, University of Adelaide</span></li>
-          <li><b>Oct 2024</b><span>New physics at the FPF, HL-LHC and Higgs factories, Konkuk University</span></li>
-          <li><b>And 15 more</b><span>International seminars and workshops</span></li>
-        </ul>
-      </div>
-      <div class="box">
-        <span class="ic" style="background:#dbe4d5;color:#4f6449"><i class="fas fa-code"></i></span><h3>Skills</h3>
-        <ul class="list">
-          <li><b>Programming</b><span>Python (NumPy, SciPy, Pandas, scikit-learn, TensorFlow), SQL, R, Mathematica, JavaScript, Git</span></li>
-          <li><b>Statistics and ML</b><span>Classification, Bayesian inference, MCMC, likelihood analysis, uncertainty quantification</span></li>
-          <li><b>Simulation and HPC</b><span>Monte Carlo methods, MadGraph, Pythia, Delphes, ROOT; Linux clusters</span></li>
-          <li><b>Data and visualisation</b><span>Large-scale data (&gt;10 TB), interactive dashboards, Power BI, publication-quality figures</span></li>
-          <li><b>Spatial</b><span>GeoPandas, Rasterio, Folium, spatial statistics</span></li>
-        </ul>
-      </div>
+    <div class="sec-head"><h2>Teaching, talks and skills</h2><p>Explaining hard ideas clearly, to students, conference audiences and non-specialists.</p></div>
+    <div class="tgrid">
+      <article class="tcard teach">
+        <span class="sic" style="background:#f6e4dc;color:#8a4d38"><i class="fas fa-chalkboard-user"></i></span>
+        <h3>Teaching</h3>
+        <p>Taught theoretical physics courses at National Tsing Hua University, including recorded electrodynamics lessons, and mentored graduate and exchange students through their first research papers.</p>
+        <div class="hl">
+          <div><strong>3</strong><span>students mentored to co-authored papers in JHEP and Physical Review D</span></div>
+          <div><strong>NTHU</strong><span>theoretical physics courses and recorded electrodynamics lessons</span></div>
+        </div>
+      </article>
+      <article class="tcard talks">
+        <span class="sic" style="background:#e3ebf1;color:#4f6a80"><i class="fas fa-microphone-lines"></i></span>
+        <h3>Recent talks</h3>
+        <ol class="tl"><li><span class="tdot"></span><div><span class="tdate">Apr 2025</span><b>Primordial black holes as dark photon factories</b><span class="tvenue">National Tsing Hua University, Taiwan</span></div></li><li><span class="tdot"></span><div><span class="tdate">Mar 2025</span><b>Dark photon tridents through PBH signatures</b><span class="tvenue">University of Adelaide, Australia</span></div></li><li><span class="tdot"></span><div><span class="tdate">Oct 2024</span><b>New physics at the FPF, HL-LHC and Higgs factories</b><span class="tvenue">Konkuk University, Korea</span></div></li><li class="more"><span class="tdot"></span><div><b>15 more international seminars and workshops</b><span class="tvenue">18+ talks in total, across Asia, the USA and Australia</span></div></li></ol>
+      </article>
     </div>
+    <h3 class="skills-h">Skills</h3>
+    <div class="skills"><div class="skill"><span class="sic" style="background:#e3ebf1;color:#4f6a80"><i class="fas fa-code"></i></span><h4>Programming</h4><div class="chips"><span class=chip>Python</span><span class=chip>NumPy</span><span class=chip>SciPy</span><span class=chip>Pandas</span><span class=chip>scikit-learn</span><span class=chip>TensorFlow</span><span class=chip>SQL</span><span class=chip>R</span><span class=chip>Mathematica</span><span class=chip>JavaScript</span><span class=chip>Git</span></div></div><div class="skill"><span class="sic" style="background:#f6e4dc;color:#8a4d38"><i class="fas fa-chart-simple"></i></span><h4>Statistics and ML</h4><div class="chips"><span class=chip>Classification</span><span class=chip>Bayesian inference</span><span class=chip>MCMC</span><span class=chip>Likelihood analysis</span><span class=chip>Uncertainty quantification</span></div></div><div class="skill"><span class="sic" style="background:#ece6f0;color:#6e5a7a"><i class="fas fa-server"></i></span><h4>Simulation and HPC</h4><div class="chips"><span class=chip>Monte Carlo</span><span class=chip>MadGraph</span><span class=chip>Pythia</span><span class=chip>Delphes</span><span class=chip>ROOT</span><span class=chip>Linux clusters</span></div></div><div class="skill"><span class="sic" style="background:#e3ebdf;color:#4f6449"><i class="fas fa-chart-pie"></i></span><h4>Data and visualisation</h4><div class="chips"><span class=chip>Large-scale data (&gt;10 TB)</span><span class=chip>Interactive dashboards</span><span class=chip>Power BI</span><span class=chip>Publication-quality figures</span></div></div><div class="skill"><span class="sic" style="background:#f3ebe1;color:#7a5a3c"><i class="fas fa-map-location-dot"></i></span><h4>Spatial</h4><div class="chips"><span class=chip>GeoPandas</span><span class=chip>Rasterio</span><span class=chip>Folium</span><span class=chip>Spatial statistics</span></div></div></div>
   </div>
 </section>
 
@@ -886,6 +902,18 @@ if (M && !REDUCED) {
       if (!a || a.width === 0) { M.animate(c, { opacity: [0, 1], scale: [.96, 1] }, { duration: .4, ease: [.165, .84, .44, 1] }); return; }
       M.animate(c, { x: [a.left - z.left, 0], y: [a.top - z.top, 0], scaleX: [a.width / z.width, 1], scaleY: [a.height / z.height, 1] }, { type: 'spring', bounce: .12, visualDuration: .5 });
     });
+  }));
+})();
+
+/* ───────── publication topic filter ───────── */
+(function pubFilter() {
+  const btns = [...document.querySelectorAll('.pf')], papers = [...document.querySelectorAll('.paper')], groups = [...document.querySelectorAll('.ygroup')];
+  btns.forEach(b => b.addEventListener('click', () => {
+    const f = b.dataset.p;
+    btns.forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    papers.forEach(p => { p.hidden = !(f === 'all' || p.dataset.t.split(' ').includes(f)); });
+    groups.forEach(g => { g.hidden = !g.querySelector('.paper:not([hidden])'); });
+    if (M && !REDUCED) M.animate(papers.filter(p => !p.hidden), { opacity: [0, 1], y: [8, 0] }, { duration: .35, delay: M.stagger(.04), ease: [.165, .84, .44, 1] });
   }));
 })();
 
